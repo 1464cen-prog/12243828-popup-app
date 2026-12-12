@@ -43,6 +43,67 @@ html, body, [class*="css"], .stMarkdown, button, input, textarea, select {
 }
 .block-container { max-width: 720px; padding-top: 3.6rem; padding-bottom: 4rem; }
 
+/* 다크 모드여도 항상 밝은 화면: 배경·글자·버튼·입력칸 색을 직접 지정 */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+  background: #FFF7F2 !important; color: #2A2328 !important;
+}
+.stApp p, .stApp span, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3,
+.stApp div[data-testid="stMarkdownContainer"], .stApp [data-testid="stCaptionContainer"] {
+  color: #2A2328;
+}
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] * { color: #6B5F66 !important; }
+.stApp .stButton button, .stApp .stLinkButton a, .stApp [data-testid="stFormSubmitButton"] button {
+  background: #FFFFFF !important; color: #2A2328 !important; border: 1px solid #E8D3DB !important;
+}
+.stApp .stButton button p, .stApp .stLinkButton a p, .stApp [data-testid="stFormSubmitButton"] button p { color: inherit !important; }
+.stApp .stButton button[kind="primary"], .stApp [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"],
+.stApp button[data-testid="stBaseButton-primary"], .stApp button[data-testid="stBaseButton-primaryFormSubmit"] {
+  background: #E5487D !important; color: #FFFFFF !important; border-color: #E5487D !important;
+}
+.stApp button:disabled { opacity: .45; }
+.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div, .stApp [data-baseweb="input"],
+.stApp [data-baseweb="textarea"], .stApp [data-baseweb="base-input"] {
+  background: #FFFFFF !important; color: #2A2328 !important; -webkit-text-fill-color: #2A2328 !important;
+}
+.stApp input::placeholder, .stApp textarea::placeholder { color: #A8999F !important; -webkit-text-fill-color: #A8999F !important; }
+.stApp [data-testid="stExpander"] details, .stApp [data-testid="stExpander"] summary { background: #FFFFFF !important; color: #2A2328 !important; }
+.stApp pre, .stApp code, .stApp [data-testid="stText"] { background: #FBF3F6 !important; color: #2A2328 !important; }
+[data-baseweb="popover"] li, [data-baseweb="popover"] ul, [data-baseweb="menu"] { background: #FFFFFF !important; color: #2A2328 !important; }
+.stApp [data-baseweb="tag"] { background: #E5487D !important; }
+.stApp [data-baseweb="tag"] span { color: #FFFFFF !important; }
+.stApp [data-testid="stRadioOption"]:not([data-selected="true"]) p { color: #2A2328 !important; }
+/* 날짜·시간·선택 칸의 바깥 틀 */
+.stApp [data-baseweb="input"] > div, .stApp [data-baseweb="select"] > div,
+.stApp [data-testid="stDateInput"] div[data-baseweb], .stApp [data-testid="stTimeInput"] div[data-baseweb] {
+  background: #FFFFFF !important; color: #2A2328 !important; border-color: #E8D3DB !important;
+}
+.stApp [data-baseweb="select"] input { background: transparent !important; }
+.stApp [data-baseweb="select"] svg, .stApp [data-testid="stDateInput"] svg { fill: #8A7F85 !important; color: #8A7F85 !important; }
+.stApp [data-testid="stDateInputField"], .stApp [data-testid="stTimeInputTimeDisplay"],
+.stApp [data-testid="stTimeInput"] [data-testid$="Field"],
+.stApp [data-testid="stMultiSelect"] .react-aria-ComboBox > div,
+.stApp [data-testid="stSelectbox"] .react-aria-ComboBox > div {
+  background: #FFFFFF !important; color: #2A2328 !important; border-color: #E8D3DB !important;
+}
+.stApp [data-testid="stMultiSelect"] input, .stApp [data-testid="stSelectbox"] input { background: transparent !important; }
+.stApp [data-testid="stDateInput"] *, .stApp [data-testid="stTimeInput"] * { color: #2A2328; }
+/* 안내 상자 (경고·성공·정보·오류) */
+.stApp [data-testid="stAlertContainer"] { border: none !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) { background: #FFF3DC !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) { background: #E6F7EE !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) { background: #E8F0FF !important; }
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) { background: #FDE8E8 !important; }
+.stApp [data-testid="stAlertContentWarning"] * { color: #8A5300 !important; }
+.stApp [data-testid="stAlertContentSuccess"] * { color: #15803D !important; }
+.stApp [data-testid="stAlertContentInfo"] * { color: #1D4ED8 !important; }
+.stApp [data-testid="stAlertContentError"] * { color: #B42318 !important; }
+/* 테두리 색 */
+.stApp [data-testid="stVerticalBlockBorderWrapper"], .stApp [data-testid="stExpander"] details {
+  border-color: #F0DCE4 !important;
+}
+.stApp .hero, .stApp .hero * { color: #FFFFFF !important; }
+.stApp .stop-num { color: #FFFFFF !important; }
+
 /* 상단 배너 */
 .hero {
   background: linear-gradient(135deg, #FF8FB1 0%, #E5487D 55%, #B83A8F 100%);
