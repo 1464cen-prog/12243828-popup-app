@@ -264,18 +264,28 @@ def ai_fill(raw_text: str) -> dict:
     key = str(get_secret("GEMINI_API_KEY") or "").strip()  # 복사할 때 섞인 공백 제거
     if not key:
         raise RuntimeError("AI 키가 설정되지 않아 AI를 쓸 수 없어요.")
-    model = str(get_secret("GEMINI_MODEL", "gemini-flash-latest")).strip()
+    model = str(get_secret("GEMINI_MODEL", "gemini-3.1-flash-lite")).strip()
+    thinking = str(get_secret("GEMINI_THINKING", "low")).strip().lower()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    body = {
-        "contents": [{"parts": [{"text": build_prompt(raw_text)}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
-    }
-    try:
-        r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
-    except requests.Timeout:
-        raise RuntimeError("AI 응답이 90초 안에 오지 않았어요. 잠시 뒤 다시 시도하거나 더 가벼운 모델로 바꿔 주세요.")
-    except requests.RequestException as err:
-        raise RuntimeError(f"AI에 연결하지 못했어요 ({type(err).__name__}).")
+    config = {"responseMimeType": "application/json", "temperature": 0}
+    if thinking and thinking != "off":
+        # 게시물 정리는 깊게 생각할 일이 아니라, 생각 수준을 낮춰 응답을 빠르게 한다
+        config["thinkingConfig"] = {"thinkingLevel": thinking}
+    body = {"contents": [{"parts": [{"text": build_prompt(raw_text)}]}], "generationConfig": config}
+
+    def call(payload):
+        try:
+            return requests.post(url, headers={"x-goog-api-key": key}, json=payload, timeout=90)
+        except requests.Timeout:
+            raise RuntimeError("AI 응답이 90초 안에 오지 않았어요. 잠시 뒤 다시 시도하거나 더 가벼운 모델로 바꿔 주세요.")
+        except requests.RequestException as err:
+            raise RuntimeError(f"AI에 연결하지 못했어요 ({type(err).__name__}).")
+
+    r = call(body)
+    if r.status_code == 400 and "thinkingConfig" in config:
+        # 생각 수준 설정을 받지 않는 모델이면 설정 없이 한 번 더 시도한다
+        config.pop("thinkingConfig")
+        r = call(body)
     if r.status_code == 429:
         raise RuntimeError("AI 무료 사용량을 잠시 초과했어요.")
     if r.status_code == 404:
