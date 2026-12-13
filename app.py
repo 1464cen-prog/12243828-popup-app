@@ -195,7 +195,7 @@ def today() -> date:
 
 
 # ---------------------------------------------------------------
-# 저장소 읽기·쓰기 (일반 코드)
+# 저장소 읽기·쓰기
 # ---------------------------------------------------------------
 def load_json(path: Path, default):
     if not path.exists():
@@ -225,7 +225,7 @@ def to_time(value) -> time | None:
 
 
 # ---------------------------------------------------------------
-# 규칙: 입력값 검사, 운영 상태, 방문 경고
+# 입력값 검사, 운영 상태, 방문 경고
 # ---------------------------------------------------------------
 def validate(p: dict) -> list[str]:
     errors = []
@@ -277,7 +277,7 @@ def map_url(address: str) -> str:
 def get_secret(name: str, default=None):
     try:
         return st.secrets.get(name, default)
-    except Exception:  # 비밀 설정 파일이 아예 없을 때
+    except Exception: 
         return default
 
 
@@ -330,7 +330,6 @@ def ai_fill(raw_text: str) -> dict:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     config = {"responseMimeType": "application/json", "temperature": 0}
     if thinking and thinking != "off":
-        # 게시물 정리는 깊게 생각할 일이 아니라, 생각 수준을 낮춰 응답을 빠르게 한다
         config["thinkingConfig"] = {"thinkingLevel": thinking}
     body = {"contents": [{"parts": [{"text": build_prompt(raw_text)}]}], "generationConfig": config}
 
@@ -344,7 +343,6 @@ def ai_fill(raw_text: str) -> dict:
 
     r = call(body)
     if r.status_code == 400 and "thinkingConfig" in config:
-        # 생각 수준 설정을 받지 않는 모델이면 설정 없이 한 번 더 시도한다
         config.pop("thinkingConfig")
         r = call(body)
     if r.status_code == 429:
@@ -416,7 +414,7 @@ if st.session_state.flash:
 
 
 # ===============================================================
-# 📋 목록 화면
+# 목록 화면
 # ===============================================================
 if st.session_state.page == PAGES[0]:
     now = today()
@@ -465,7 +463,7 @@ if st.session_state.page == PAGES[0]:
 
 
 # ===============================================================
-# ➕ 추가·수정 화면
+#  추가·수정 화면
 # ===============================================================
 elif st.session_state.page == PAGES[1]:
     editing = by_id.get(st.session_state.editing_id)
@@ -556,7 +554,7 @@ elif st.session_state.page == PAGES[1]:
 
 
 # ===============================================================
-# 🗺️ 동선 화면
+#  동선 화면
 # ===============================================================
 else:
     visit = st.date_input("방문일", value=today(), format="YYYY-MM-DD")
